@@ -1,0 +1,3 @@
+<?php
+
+// Ulazna tačka aplikacije.

@@ -1,0 +1,1 @@
+-- Definicije tabela i ograničenja SQLite baze.
