@@ -1,8 +1,15 @@
 <?php
-$ekipaA = "Ekipa A";
-$ekipaB = "Ekipa B";
-$poeniA = 0;
-$poeniB = 0;
+session_start();
+
+$ekipaA = [
+    "ime" => "Ekipa A",
+    "poeni" => $_SESSION['poeniA'] ?? 0,
+];
+
+$ekipaB = [
+    "ime" => "Ekipa B",
+    "poeni" => $_SESSION['poeniB'] ?? 0,
+];
 
 function koVodi($poeniA, $poeniB) {
     if ($poeniA > $poeniB) {
@@ -14,12 +21,27 @@ function koVodi($poeniA, $poeniB) {
     return "Nerešeno";
 }
 
-$poruka = koVodi($poeniA, $poeniB);
+if (($_POST["ekipa"] ?? "") === "A") {
+    $ekipaA["poeni"]++;
+    $_SESSION['poeniA'] = $ekipaA['poeni'];
+} elseif (($_POST["ekipa"] ?? "") === "B") {
+    $ekipaB["poeni"]++;
+    $_SESSION['poeniB'] = $ekipaB['poeni'];
+}
+
+$poruka = koVodi($ekipaA['poeni'], $ekipaB['poeni']);
+
+
 
 ?>
 
 <h1>Pobednik ostaje</h1>
 
-<p><?= $ekipaA ?> VS <?= $ekipaB ?></p>
-<p>Rezultati: <?= $poeniA ?> : <?= $poeniB ?></p>
+<p><?= $ekipaA['ime'] ?> VS <?= $ekipaB['ime'] ?></p>
+<p>Rezultati: <?= $ekipaA['poeni'] ?> : <?= $ekipaB['poeni'] ?></p>
 <p><?= $poruka ?></p>
+
+<form method = "post">
+    <button type="submit" name="ekipa" value="A">Dodaj poen ekipi A</button>
+    <button type="submit" name="ekipa" value="B">Dodaj poen ekipi B</button>
+</form>
