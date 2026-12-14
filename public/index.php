@@ -31,7 +31,10 @@ if (($_POST["ekipa"] ?? "") === "A") {
 
 $poruka = koVodi($ekipaA['poeni'], $ekipaB['poeni']);
 
-
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    header("Location: /", true, 303);
+    exit;
+}
 
 ?>
 
