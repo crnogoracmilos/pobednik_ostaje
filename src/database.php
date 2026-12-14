@@ -1,3 +1,3 @@
 <?php
 
-// PDO konekcija i podešavanja SQLite baze.
+// PDO konekcija i podešavanja MySQL baze.

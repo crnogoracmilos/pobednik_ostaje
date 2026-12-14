@@ -1,1 +1,1 @@
--- Definicije tabela i ograničenja SQLite baze.
+-- Definicije tabela i ograničenja MySQL baze.

@@ -1,6 +1,19 @@
 <?php
 session_start();
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $ekipa = $_POST["ekipa"] ?? "";
+    $poeni = $_POST["poeni"] ?? "";
+
+    if (in_array($ekipa, ["A", "B"], true) && in_array($poeni, ["1", "2", "3"], true)) {
+        $kljuc = "poeni" . $ekipa;
+        $_SESSION[$kljuc] = ($_SESSION[$kljuc] ?? 0) + (int) $poeni;
+    }
+
+    header("Location: /", true, 303);
+    exit;
+}
+
 $ekipaA = [
     "ime" => "Ekipa A",
     "poeni" => $_SESSION['poeniA'] ?? 0,
@@ -21,20 +34,7 @@ function koVodi($poeniA, $poeniB) {
     return "Nerešeno";
 }
 
-if (($_POST["ekipa"] ?? "") === "A") {
-    $ekipaA["poeni"]++;
-    $_SESSION['poeniA'] = $ekipaA['poeni'];
-} elseif (($_POST["ekipa"] ?? "") === "B") {
-    $ekipaB["poeni"]++;
-    $_SESSION['poeniB'] = $ekipaB['poeni'];
-}
-
 $poruka = koVodi($ekipaA['poeni'], $ekipaB['poeni']);
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    header("Location: /", true, 303);
-    exit;
-}
 
 ?>
 
@@ -44,7 +44,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <p>Rezultati: <?= $ekipaA['poeni'] ?> : <?= $ekipaB['poeni'] ?></p>
 <p><?= $poruka ?></p>
 
-<form method = "post">
-    <button type="submit" name="ekipa" value="A">Dodaj poen ekipi A</button>
-    <button type="submit" name="ekipa" value="B">Dodaj poen ekipi B</button>
+<form method="post">
+    <?= $ekipaA['ime'] ?>
+    <input type="hidden" name="ekipa" value="A">
+    <button type="submit" name="poeni" value="1">+1</button>
+    <button type="submit" name="poeni" value="2">+2</button>
+    <button type="submit" name="poeni" value="3">+3</button>
+</form>
+
+<form method="post">
+    <?= $ekipaB['ime'] ?>
+    <input type="hidden" name="ekipa" value="B">
+    <button type="submit" name="poeni" value="1">+1</button>
+    <button type="submit" name="poeni" value="2">+2</button>
+    <button type="submit" name="poeni" value="3">+3</button>
 </form>
