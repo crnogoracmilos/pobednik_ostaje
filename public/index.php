@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+$pdo = require __DIR__ . "/../src/database.php";
+$mec = $pdo->query(
+    "SELECT poeni_a, poeni_b FROM mecevi WHERE id = 3"
+)->fetch(PDO::FETCH_ASSOC);
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $ekipa = $_POST["ekipa"] ?? "";
     $poeni = $_POST["poeni"] ?? "";
